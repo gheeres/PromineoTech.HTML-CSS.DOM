@@ -30,4 +30,30 @@
   function random(max) {
     return Math.floor(Math.random() * max);
   }
+
+  /**
+   * Create an HTML element from the string.
+   * @param {String} html The HTML
+   * @returns {HTMLElement} The HTML element.
+   */ 
+  function createHTMLElement(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    return template.content.firstElementChild;
+  }
+
+
+  const speakButton = document.getElementById('speak');
+  const wisdomElement = document.getElementById('wisdom');
+
+  speakButton.addEventListener('click', (e) => {
+    const quote = quotes[random(quotes.length)];
+    //wisdomElement.innerHTML = `<p>${ quote }</p>`;
+    //const p = document.createElement('p');
+    //p.innerHTML = `${ quote }`;
+    const quoteElement = createHTMLElement(`<p class="text-danger">${ quote }</p>`);
+    // wisdomElement.append(quoteElement);
+    wisdomElement.insertBefore(quoteElement, wisdomElement.firstChild);
+  });
+
 })();
