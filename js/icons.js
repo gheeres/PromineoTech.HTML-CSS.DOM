@@ -2,8 +2,41 @@
    'use strict';
     feather.replace({ 'aria-hidden': 'true' });
 
+    const randomButton = document.querySelector('.js-generate');
+    const randomContainer = document.querySelector('.random-buttons');
+    const allButton = document.querySelector('#all-buttons');
+    const allButtonContainer = document.querySelector('#all-buttons-container');
+    const icons = getAllIcons();
 
-  
+    //console.log(randomButton);
+    randomButton.addEventListener('click', (e) => {
+      let icon = createIcon(icons[random(icons.length)]);
+      randomContainer.replaceChildren(icon);
+    });
+
+    allButton.addEventListener('click', (e) => {
+      while (allButtonContainer.firstChild) {
+        allButtonContainer.firstChild.remove();
+      }
+
+      for(const i of icons) {
+        const icon = createIcon(i);
+        allButtonContainer.append(icon);
+      }
+    });
+
+
+    /**
+     * Creates an HTMLElement that represents a bootstrap icon.
+     * @param {String} icon The bootstrap icon name.
+     * @returns The icon.
+     */
+    function createIcon(icon) {
+      return createHTMLElement(`<i class="bi bi-${ icon }"></i>`);
+    }
+
+
+
     // ----------------------------------------------------------------------
   
     /**

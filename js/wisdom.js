@@ -19,6 +19,42 @@
     'When nothing is going right, go left.',
   ];
 
+  const button = document.getElementById('speak');
+  const placeHolder = document.getElementById('wisdom');
+
+  //console.log(button);
+  button.addEventListener('click', (e) => {
+    //console.log('click', e);
+
+    let quote = quotes[random(quotes.length)];
+    const element = createHTMLElement(`
+      <div class="alert alert-primary" data-quote="${ quote }" role="alert">
+       ${ quote }
+      </div>
+    `);
+
+    placeHolder.insertBefore(element, placeHolder.firstChild);
+  });
+
+  // function createAlert(text) {
+  //   const element = document.createElement('div');
+  //   element.classList.add('alert');
+  //   element.classList.add('alert-primary');
+  //   element.dataset.quote = quote;
+  //   element.innerHTML = quote;
+  //   return element;
+  // }
+
+  /**
+   * Create an HTML element from the specified content.
+   * @param {String} html The HTML
+   * @returns {HTMLElement} The element.
+   */
+  function createHTMLElement(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    return template.content.firstElementChild;
+  }
 
   // ----------------------------------------------------------------------
 
