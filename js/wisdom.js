@@ -19,8 +19,30 @@
     'When nothing is going right, go left.',
   ];
 
+  //const button = document.getElementById('speak');
+  const button = document.querySelector('#speak');
+  const wisdom = document.querySelector('#wisdom');
+  button.addEventListener('click', (e) => {
+    let quote = quotes[random(quotes.length)];
+    let element = createHTMLElement(`<div class="alert alert-primary" role="alert">
+                                       ${ quote }
+                                     </div>`);
+    wisdom.insertBefore(element, wisdom.firstChild);
+  });
+
 
   // ----------------------------------------------------------------------
+
+  /**
+   * Creates an HTMLElement from the specified string.
+   * @param {String} innerHTML The inner HTML contents.
+   * @returns An HTML Element
+   */
+  function createHTMLElement(innerHTML) {
+    const template = document.createElement('template');
+    template.innerHTML = innerHTML;
+    return template.content.firstElementChild;
+  }
 
   /**
    * Generates a random number.
