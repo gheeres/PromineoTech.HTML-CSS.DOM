@@ -1,3 +1,4 @@
+// IIFE - Immediately Invoked Function Expression
 (function() {
   'use strict'
   feather.replace({ 'aria-hidden': 'true' });
@@ -30,4 +31,35 @@
   function random(max) {
     return Math.floor(Math.random() * max);
   }
+
+  /**
+   * Creates an HTMLElement.
+   * @param {String} innerHTML The inner HTML contents.
+   * @returns {HTMLElement} The HTMLElement
+   */
+  function createHTMLElement(innerHTML) {
+    const template = document.createElement('template');
+    template.innerHTML = innerHTML;
+    return template.content.firstElementChild;
+  }
+
+  const wisdom = document.querySelector('#wisdom');
+  const speakButton = document.querySelector('#speak'); // document.getElementById('speak');
+  speakButton.addEventListener('click', function(e) {
+    let quote = quotes[random(quotes.length)];
+    //let div = document.createElement('div');
+    //div.className = 'alert alert-primary';
+    //div.role = 'alert';
+    //div.innerText = quote;
+    let div = createHTMLElement(`
+      <div class="alert alert-warning alert-dismissible fade show" role="alert">
+        ${ quote }
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    `);
+
+    //wisdom.appendChild(div);
+    wisdom.insertBefore(div, wisdom.firstChild);
+  });
+
 })();
