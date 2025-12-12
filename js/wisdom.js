@@ -18,8 +18,48 @@
     'When nothing is going right, go left.',
   ];
 
+  //const button = document.getElementById('speakButton');
+  const button = document.querySelector('#speakButton');
+  const container = document.querySelector('.js-wisdom-container');
+
+  button.addEventListener('click', (e) => {
+    //let randomQuoteIndex = random(quotes.length);
+    //let quote = quotes[randomQuoteIndex];
+    let quote = quotes[random(quotes.length)];
+    if (quote) {
+      //const div = document.createElement('div'); // <div></div>
+      ////div.style.color = '#ff0000';
+      //div.classList.add('alert');
+      //div.classList.add('alert-info');
+      //div.role = 'alert';
+      //div.innerHTML = quote;
+
+      let div = createHTMLElement(`
+        <div class="alert alert-info" role="alert">
+          ${ quote }
+        </div>
+      `);
+
+      // console.log(div);
+      
+      //document.body.append(div);
+      //container.append(div);
+      container.insertBefore(div, container.firstElementChild);
+    }
+  });
 
   // ----------------------------------------------------------------------
+
+  /**
+   * Create an HTML element from the HTML text value.
+   * @param {string} html The HTML to create element.
+   * @returns {HTMLElement} The created element.
+   */
+  function createHTMLElement(html) {
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    return template.content.firstElementChild;
+  }
 
   /**
    * Generates a random number.
