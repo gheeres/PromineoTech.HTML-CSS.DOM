@@ -1,5 +1,5 @@
 {
-  "name": "week10",
+  "name": "SoftwareEngineering.03.Week1",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
@@ -11,6 +11,6 @@
   "license": "ISC",
   "dependencies": {
     "bootstrap": "^5.2.3",
-    "feather-icons": "^4.29.0"
+    "bootstrap-icons": "^1.13.1"
   }
 }

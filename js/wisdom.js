@@ -1,6 +1,5 @@
 (function() {
   'use strict'
-  feather.replace({ 'aria-hidden': 'true' });
 
   const quotes = [
     'Never let your best friends get lonely, keep disturbing them.',
